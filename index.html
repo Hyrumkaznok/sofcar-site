@@ -466,6 +466,34 @@
         inner.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0)';
       });
     });
+
+    // 3D tilt effect on other card grids (services, why-us, testimonials, team)
+    [
+      { selector: '.card', tilt: 7, lift: 8 },
+      { selector: '.why-item', tilt: 6, lift: 7 },
+      { selector: '.testimonial', tilt: 6, lift: 6 },
+      { selector: '.person', tilt: 8, lift: 9 },
+    ].forEach(({ selector, tilt, lift }) => {
+      document.querySelectorAll(selector).forEach(el => {
+        let raf;
+
+        el.addEventListener('mousemove', (e) => {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            const rect = el.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            el.style.transform =
+              `perspective(1000px) rotateX(${y * -tilt}deg) rotateY(${x * tilt}deg) translateY(-${lift}px) translateZ(6px)`;
+          });
+        });
+
+        el.addEventListener('mouseleave', () => {
+          cancelAnimationFrame(raf);
+          el.style.transform = '';
+        });
+      });
+    });
   </script>
 
 </body>
